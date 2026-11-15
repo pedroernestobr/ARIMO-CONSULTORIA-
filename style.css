@@ -1,0 +1,157 @@
+:root {
+  --bg: #161616;
+  --bg-footer: #0d0d0d;
+  --text: #f2f2f2;
+  --muted: #8a8a8a;
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+
+/* ---------- Marca ---------- */
+.brand { text-align: center; margin-bottom: 44px; }
+
+.logo {
+  margin: 0;
+  font-size: clamp(44px, 13vw, 76px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  margin-right: -0.14em; /* compensa o espaçamento da última letra */
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #b9b9b9 45%, #6f6f6f 55%, #e6e6e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  margin: 14px 0 0;
+  font-size: clamp(10px, 2.8vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  text-transform: uppercase;
+}
+
+/* ---------- Cards ---------- */
+.cards { display: flex; flex-direction: column; gap: 40px; }
+
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 636 / 164;
+  overflow: hidden;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.card:hover,
+.card:focus-visible { transform: scale(1.015); filter: brightness(1.08); }
+.card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Card com arte final: a imagem ocupa tudo */
+.card > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Placeholders (somem quando a arte entrar) --- */
+.card__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 7%;
+  text-transform: uppercase;
+}
+
+.card__kicker {
+  font-size: clamp(11px, 3.1vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.card__title {
+  font-size: clamp(22px, 7.4vw, 50px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.card__title em {
+  font-style: normal;
+  font-size: 0.45em;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+.card__cta {
+  margin-top: clamp(4px, 1.4vw, 10px);
+  padding: 0.5em 1.6em;
+  font-size: clamp(8px, 2.1vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.card--mentoria {
+  background: linear-gradient(100deg, #f4f4f4 0%, #dcdcdc 55%, #a9a9a9 100%);
+  color: #111;
+}
+.card--mentoria .card__cta { background: #2b2f33; color: #fff; }
+
+.card--consultoria {
+  background:
+    radial-gradient(120% 160% at 85% 50%, rgba(40, 130, 255, 0.55) 0%, transparent 60%),
+    linear-gradient(100deg, #050b1a 0%, #0a1c3d 100%);
+  color: #fff;
+}
+.card--consultoria .card__title { color: #4aa8ff; }
+.card--consultoria .card__title em { color: #fff; }
+.card--consultoria .card__cta { background: #d9d9d9; color: #1a1a1a; }
+
+.card--receita {
+  background:
+    radial-gradient(120% 160% at 90% 50%, rgba(0, 0, 0, 0.55) 0%, transparent 60%),
+    linear-gradient(100deg, #7a0d0d 0%, #2a0606 100%);
+  color: #fff;
+}
+.card--receita .card__cta { background: #e02a1f; color: #fff; }
+
+/* ---------- Rodapé ---------- */
+.footer {
+  background: var(--bg-footer);
+  padding: 36px 24px 56px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.footer p { margin: 0; }
