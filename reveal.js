@@ -25,7 +25,7 @@
 
   // Aparecer ao rolar
   var groups = [
-    '.hero__title > *', '.hero__globe', '.hero__side', '.video-sec__grid > *', '.impact__photo', '.impact__text > *',
+    '.vsl__inner > :not(.player)', '.hero__title > *', '.hero__globe', '.hero__side', '.impact__photo', '.impact__text > *',
     '.light__head', '.phone-stage', '.light__foot', '.split-head', '.rows li', '.deliver .tag', '.gains li', '.how',
     '.cases-head', '.notes', '.section > .center', '.talk__media', '.talk > div:last-child > *', '.about__photo', '.about > div > *',
     '.contact > div > *', '.form', '.page-hero .wrap > *', '.cs__meta', '.cs__grid > div:last-child > *', '.cta-band .wrap > *'
@@ -49,7 +49,7 @@
 
   // WhatsApp no celular: aparece depois do topo e some na área de contato
   var wa = document.querySelector('.wa-float');
-  var hero = document.querySelector('.hero, .page-hero');
+  var hero = document.querySelector('.vsl, .hero, .page-hero');
   var contact = document.getElementById('contato');
   if (wa && hasIO) {
     if (hero) new IntersectionObserver(function (e) { wa.classList.toggle('is-visible', !e[0].isIntersecting); }, { threshold: 0.15 }).observe(hero);

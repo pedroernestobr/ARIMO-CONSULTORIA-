@@ -36,12 +36,41 @@
   </header>
 
   <main>
+    <!-- VSL (player estilo VTurb) -->
+    <section class="vsl" id="video">
+      <div class="wrap vsl__inner">
+        <p class="tag">Para donos, diretores e heads comerciais de PME</p>
+        <h1 class="vsl__title">Seu comercial não tem falta de cliente.<br><span class="hl">Tem vazamento.</span></h1>
+        <p class="vsl__sub">Assista e descubra os 4 furos que fazem empresas perderem vendas entre o primeiro contato e o contrato assinado.</p>
+
+        <div class="player" id="vsl-player">
+          <video id="vsl-video" muted playsinline autoplay loop preload="auto" poster="assets/vsl-poster.jpg" width="1080" height="1350">
+            <source src="assets/arimo-vsl.mp4" type="video/mp4">
+          </video>
+          <button class="player__unmute" type="button" aria-label="Seu vídeo já começou. Clique para ouvir">
+            <span class="player__badge">
+              <span class="player__title">Seu vídeo já começou</span>
+              <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M10 24h10l14-12v40L20 40H10z"/><path d="M44 22l14 20M58 22L44 42" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+              <span class="player__hint">Clique para ouvir</span>
+            </span>
+          </button>
+          <button class="player__toggle" type="button" aria-label="Pausar ou continuar o vídeo" hidden></button>
+          <div class="player__paused" aria-hidden="true" hidden>
+            <span>▶</span><small>Continuar assistindo</small>
+          </div>
+          <div class="player__bar" aria-hidden="true"><i></i></div>
+        </div>
+
+        <a href="#contato" class="btn btn--white vsl__cta" data-interesse="consultoria">Quero um diagnóstico do meu comercial <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
     <!-- HERO -->
     <section class="hero">
       <span class="hero__ghost" aria-hidden="true">ARIMO</span>
       <div class="wrap hero__grid">
         <div class="hero__title">
-          <h1>Transformo leads<br>em receita.</h1>
+          <h2 class="hero__h">Transformo leads<br>em receita.</h2>
           <a href="#contato" class="btn btn--line hero__cta" data-interesse="consultoria">Agendar diagnóstico <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
         <div class="hero__globe">
@@ -56,23 +85,6 @@
             <img src="assets/foto-palestra-2.jpg" alt="" width="900" height="1028">
           </div>
           <a href="#contato" class="btn btn--line hero__cta-m" data-interesse="consultoria">Agendar diagnóstico <span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- VÍDEO -->
-    <section class="section video-sec" id="video">
-      <div class="wrap video-sec__grid">
-        <div>
-          <span class="tag">01 · Em 2 minutos</span>
-          <h2>Onde o seu funil<br><span class="hl">está vazando.</span></h2>
-          <p class="small">Os 4 furos que fazem PMEs perderem vendas entre o primeiro contato e o contrato, e como fechar cada um.</p>
-          <a href="#contato" class="btn btn--white video-sec__cta" data-interesse="consultoria">Agendar diagnóstico <span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-        <div class="video-frame">
-          <video controls playsinline preload="none" poster="assets/vsl-poster.jpg" width="1080" height="1350">
-            <source src="assets/arimo-vsl.mp4" type="video/mp4">
-          </video>
         </div>
       </div>
     </section>
@@ -356,6 +368,7 @@
   </script>
   <script src="globe-points.js" defer></script>
   <script src="globe.js" defer></script>
+  <script src="vsl.js" defer></script>
   <script src="reveal.js" defer></script>
   <script src="site.js" defer></script>
 </body>
