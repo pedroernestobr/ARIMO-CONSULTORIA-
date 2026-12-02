@@ -287,3 +287,28 @@ a.case { text-decoration: none; }
 .wa-float { width: auto; height: auto; border-radius: 999px; padding: 12px 20px 12px 14px; display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 "Inter", sans-serif; }
 .wa-float svg { flex: none; }
 @media (max-width: 600px) { .wa-float { padding: 12px 16px 12px 12px; font-size: 14px; right: 14px; bottom: 14px; } }
+
+/* ---------- Animações leves ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js .hero [data-reveal] { transform: translateY(16px); }
+.js .hero__photo[data-reveal] { transform: scale(.97); }
+.hero__photo img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.hero__photo:hover img { transform: scale(1.02); }
+.talk__media figure img, .about__photo img, .cs__photo img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.talk__media figure:hover img { transform: scale(1.04); }
+.services article, .arimo__list li { transition: border-color .25s, box-shadow .25s, transform .25s; }
+.services article:hover, .arimo__list li:hover { transform: translateY(-3px); }
+.arimo__list b { transition: background .25s, transform .25s; }
+.arimo__list li:hover b { background: var(--blue); transform: rotate(-4deg); }
+.nav { transition: box-shadow .3s; }
+.nav.is-scrolled { box-shadow: 0 6px 24px -18px rgba(13,31,51,.5); }
+.btn--dark .arrow, .btn span[aria-hidden] { transition: transform .2s; display: inline-block; }
+.btn:hover span[aria-hidden] { transform: translateX(3px); }
+.wa-float { animation: wa-in .6s 1.2s both cubic-bezier(.2,.7,.2,1); }
+@keyframes wa-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .wa-float { animation: none; }
+  .hero__photo img, .talk__media figure img, .services article, .arimo__list li, .arimo__list b { transition: none; }
+}
