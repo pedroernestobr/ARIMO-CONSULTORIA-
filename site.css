@@ -391,3 +391,28 @@ p { margin: 0; }
   .wa-float, .phone { animation: none; }
   .btn .arrow, .note, .talk__media .photo > img { transition: none; }
 }
+
+/* ---------- Ajustes de espaçamento e rótulos ---------- */
+.tag { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-2); }
+.light .tag { color: #2563eb; }
+.rows li b, .rows li p { grid-column: 2; }
+.rows--3 li b, .rows--3 li p { grid-column: auto; }
+.path li { row-gap: 2px; }
+.note__idx { letter-spacing: .08em; }
+@media (max-width: 900px) {
+  .rows li, .rows--3 li { grid-template-columns: 44px 1fr; column-gap: 12px; row-gap: 4px; padding: 18px 0; }
+  .rows li span, .rows--3 li span { grid-row: span 2; }
+  .rows li b, .rows li p, .rows--3 li b, .rows--3 li p { grid-column: 2; }
+  .rows li b { font-size: 18px; }
+  .deliver .tag, .gains .tag { margin-bottom: 4px; }
+  .gains { margin-top: 48px; }
+  .how { margin-top: 48px; }
+}
+@media (max-width: 600px) {
+  .path li { grid-template-columns: 52px 1fr; padding: 12px 0; }
+  .path span { grid-row: span 2; align-self: start; padding-top: 2px; }
+  .path b, .path em { grid-column: 2; }
+  .path em { margin-top: 0; }
+  .gains li + li { margin-top: 14px; padding-top: 14px; }
+  .gains strong { font-size: 24px; }
+}
