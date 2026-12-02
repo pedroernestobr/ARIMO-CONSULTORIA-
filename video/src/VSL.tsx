@@ -8,10 +8,13 @@ import { continueRender, delayRender } from 'remotion';
 const fontFamily = 'GeistLocal';
 if (typeof document !== 'undefined') {
   const handle = delayRender('fonts');
-  Promise.all(['300', '400', '500', '600'].map((w) => {
+  const loads = Promise.all(['300', '400', '500', '600'].map((w) => {
     const face = new FontFace(fontFamily, `url(${staticFile(`fonts/geist-sans-latin-${w}-normal.woff2`)})`, { weight: w });
     return face.load().then((ff) => document.fonts.add(ff));
-  })).then(() => continueRender(handle)).catch(() => continueRender(handle));
+  }));
+  let done = false;
+  const finish = () => { if (!done) { done = true; continueRender(handle); } };
+  Promise.race([loads, new Promise((r) => setTimeout(r, 8000))]).then(finish, finish);
 }
 
 export const FPS = 30;
