@@ -269,3 +269,21 @@ a.case { text-decoration: none; }
 .cta-band .btn--line { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
 .cta-band .btn--white { background: #fff; color: var(--ink); }
 @media (max-width: 960px) { .cs__grid { grid-template-columns: 1fr; } .cs__meta { position: static; } }
+
+/* Logo oficial */
+.logo img { height: 26px; width: auto; display: block; }
+.footer .logo img { height: 24px; }
+
+/* Significado ARIMO */
+.arimo__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.arimo__list li { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; background: #fff; }
+.arimo__list b { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--navy); color: #fff; font: 500 24px/1 var(--head); }
+.arimo__list h3 { font-size: 20px; margin: 24px 0 8px; }
+.arimo__list p { color: var(--body); font-size: 15px; }
+@media (max-width: 960px) { .arimo__list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .arimo__list { grid-template-columns: 1fr; } }
+
+/* WhatsApp com CTA */
+.wa-float { width: auto; height: auto; border-radius: 999px; padding: 12px 20px 12px 14px; display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 "Inter", sans-serif; }
+.wa-float svg { flex: none; }
+@media (max-width: 600px) { .wa-float { padding: 12px 16px 12px 12px; font-size: 14px; right: 14px; bottom: 14px; } }
