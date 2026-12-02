@@ -3,19 +3,12 @@ import {
   AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile,
   useCurrentFrame, useVideoConfig, Easing,
 } from 'remotion';
-import { continueRender, delayRender } from 'remotion';
+import { loadFont as loadLocalFont } from '@remotion/fonts';
 
 const fontFamily = 'GeistLocal';
-if (typeof document !== 'undefined') {
-  const handle = delayRender('fonts');
-  const loads = Promise.all(['300', '400', '500', '600'].map((w) => {
-    const face = new FontFace(fontFamily, `url(${staticFile(`fonts/geist-sans-latin-${w}-normal.woff2`)})`, { weight: w });
-    return face.load().then((ff) => document.fonts.add(ff));
-  }));
-  let done = false;
-  const finish = () => { if (!done) { done = true; continueRender(handle); } };
-  Promise.race([loads, new Promise((r) => setTimeout(r, 8000))]).then(finish, finish);
-}
+['300', '400', '500', '600'].forEach((w) => {
+  loadLocalFont({ family: fontFamily, url: staticFile(`fonts/geist-sans-latin-${w}-normal.woff2`), weight: w });
+});
 
 export const FPS = 30;
 // Falas medidas no áudio (segundos)
