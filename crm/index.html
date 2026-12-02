@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>CRM ARIMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070707; --card:#121213; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16); --text:#f3f3f3; --muted:#9a9a9e; --dim:#6b6b70; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:400 14px/1.5 Inter, system-ui, sans-serif; }
+    button, input, select, textarea { font:inherit; color:inherit; }
+    .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(7,7,7,.85); backdrop-filter:blur(10px); z-index:5; }
+    .bar h1 { font-size:16px; font-weight:600; margin:0; letter-spacing:.04em; }
+    .btn { background:#fff; color:#0a0a0a; border:0; border-radius:999px; padding:9px 16px; font-weight:500; cursor:pointer; }
+    .btn--ghost { background:transparent; color:var(--text); border:1px solid var(--line2); }
+    .login { max-width:360px; margin:12vh auto; padding:28px; background:var(--card); border:1px solid var(--line); border-radius:18px; display:grid; gap:12px; }
+    .login h2 { margin:0 0 4px; font-weight:500; }
+    input, select, textarea { width:100%; background:#0a0a0b; border:1px solid var(--line2); border-radius:10px; padding:10px 12px; }
+    .msg { color:var(--muted); min-height:1.4em; margin:0; }
+    .msg.err { color:#ff8a8a; }
+    .stats { display:flex; flex-wrap:wrap; gap:10px; padding:16px 20px 0; }
+    .stats div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; min-width:120px; }
+    .stats b { display:block; font-size:22px; font-weight:500; }
+    .stats span { color:var(--muted); font-size:12px; }
+    .tools { display:flex; flex-wrap:wrap; gap:10px; padding:16px 20px; }
+    .tools input { max-width:280px; }
+    .tools select { max-width:200px; }
+    .board { display:grid; grid-template-columns:repeat(6, minmax(240px, 1fr)); gap:12px; padding:0 20px 40px; overflow-x:auto; }
+    .col { background:#0c0c0d; border:1px solid var(--line); border-radius:14px; padding:10px; min-height:200px; }
+    .col h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:4px 6px 10px; display:flex; justify-content:space-between; font-weight:500; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:8px; cursor:pointer; }
+    .card:hover { border-color:var(--line2); }
+    .card b { display:block; font-weight:500; }
+    .card small { color:var(--dim); display:block; }
+    .chip { display:inline-block; font-size:11px; border:1px solid var(--line2); border-radius:999px; padding:1px 8px; margin-top:6px; color:var(--muted); }
+    dialog { background:var(--card); color:var(--text); border:1px solid var(--line2); border-radius:18px; padding:24px; width:min(520px, 94vw); }
+    dialog::backdrop { background:rgba(0,0,0,.6); }
+    dialog h3 { margin:0 0 4px; font-weight:500; font-size:20px; }
+    .grid { display:grid; gap:10px; margin-top:16px; }
+    .grid label { display:grid; gap:4px; color:var(--muted); font-size:12px; }
+    .info { color:var(--muted); margin:0; white-space:pre-wrap; }
+    .row { display:flex; gap:10px; justify-content:space-between; margin-top:18px; flex-wrap:wrap; }
+    a { color:#fff; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <section id="login" class="login" hidden>
+    <h2>CRM ARIMO</h2>
+    <p class="msg">Entre com o e-mail autorizado. Você recebe um link de acesso.</p>
+    <form id="login-form" class="grid" style="margin:0">
+      <input type="email" name="email" placeholder="seu@email.com" required autocomplete="email">
+      <button class="btn" type="submit">Receber link de acesso</button>
+    </form>
+    <p id="login-msg" class="msg"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="bar">
+      <h1>ARIMO · Leads</h1>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn--ghost" id="export">Exportar CSV</button>
+        <button class="btn btn--ghost" id="logout">Sair</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input id="busca" placeholder="Buscar nome, empresa, telefone…">
+      <select id="filtro-interesse"><option value="">Todos os interesses</option><option value="consultoria">Consultoria</option><option value="palestra">Palestra</option></select>
+    </div>
+    <p id="app-msg" class="msg" style="padding:0 20px"></p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <dialog id="detalhe">
+    <form method="dialog" id="detalhe-form">
+      <h3 id="d-nome"></h3>
+      <p class="info" id="d-info"></p>
+      <div class="grid">
+        <label>Etapa<select name="status" id="d-status"></select></label>
+        <label>Valor do negócio (R$)<input name="valor" id="d-valor" type="number" step="0.01" min="0"></label>
+        <label>Notas<textarea name="notas" id="d-notas" rows="4"></textarea></label>
+      </div>
+      <div class="row">
+        <a id="d-wa" class="btn btn--ghost" target="_blank" rel="noopener" style="text-decoration:none">Abrir WhatsApp</a>
+        <span style="display:flex;gap:8px">
+          <button class="btn btn--ghost" value="cancel">Fechar</button>
+          <button class="btn" value="save" id="d-save">Salvar</button>
+        </span>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script>
+    const ETAPAS = [
+      ['novo', 'Novo'], ['em_contato', 'Em contato'], ['diagnostico', 'Diagnóstico'],
+      ['proposta', 'Proposta'], ['ganho', 'Ganho'], ['perdido', 'Perdido']
+    ];
+    const sb = supabase.createClient(window.CRM_CONFIG.url, window.CRM_CONFIG.key);
+    const $ = (id) => document.getElementById(id);
+    let leads = [], atual = null;
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const brl = (n) => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const data = (d) => new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+    $('d-status').innerHTML = ETAPAS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+
+    async function iniciar() {
+      const { data: { session } } = await sb.auth.getSession();
+      $('login').hidden = !!session;
+      $('app').hidden = !session;
+      if (session) carregar();
+    }
+    sb.auth.onAuthStateChange(() => iniciar());
+
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = e.target.email.value.trim();
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href.split('#')[0], shouldCreateUser: true } });
+      $('login-msg').textContent = error ? 'Erro: ' + error.message : 'Link enviado. Confira seu e-mail.';
+      $('login-msg').className = 'msg' + (error ? ' err' : '');
+    });
+    $('logout').onclick = () => sb.auth.signOut();
+
+    async function carregar() {
+      const { data: rows, error } = await sb.from('leads').select('*').order('created_at', { ascending: false }).limit(1000);
+      if (error) { $('app-msg').textContent = 'Erro ao carregar: ' + error.message; $('app-msg').className = 'msg err'; return; }
+      leads = rows;
+      $('app-msg').textContent = rows.length ? '' : 'Nenhum lead visível. Se você já recebeu leads, confira se seu e-mail está na tabela crm_admins.';
+      $('app-msg').className = 'msg';
+      render();
+    }
+
+    function render() {
+      const q = $('busca').value.toLowerCase().trim();
+      const fi = $('filtro-interesse').value;
+      const lista = leads.filter((l) =>
+        (!fi || l.interesse === fi) &&
+        (!q || [l.nome, l.empresa, l.whatsapp, l.mensagem].join(' ').toLowerCase().includes(q)));
+
+      const ganhos = leads.filter((l) => l.status === 'ganho');
+      const fechados = ganhos.length + leads.filter((l) => l.status === 'perdido').length;
+      const hoje = new Date().toDateString();
+      $('stats').innerHTML = [
+        ['Leads', leads.length],
+        ['Hoje', leads.filter((l) => new Date(l.created_at).toDateString() === hoje).length],
+        ['Em aberto', leads.filter((l) => !['ganho', 'perdido'].includes(l.status)).length],
+        ['Conversão', fechados ? Math.round(ganhos.length / fechados * 100) + '%' : '—'],
+        ['Receita ganha', brl(ganhos.reduce((s, l) => s + Number(l.valor || 0), 0))]
+      ].map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
+
+      $('board').innerHTML = ETAPAS.map(([v, l]) => {
+        const itens = lista.filter((x) => x.status === v);
+        return `<div class="col" data-status="${v}"><h2>${l}<span>${itens.length}</span></h2>` +
+          itens.map((x) => `<div class="card" draggable="true" data-id="${x.id}">
+            <b>${esc(x.nome)}</b><small>${esc(x.empresa || '')}</small><small>${esc(x.whatsapp)} · ${data(x.created_at)}</small>
+            <span class="chip">${x.interesse === 'palestra' ? 'Palestra' : 'Consultoria'}</span>
+            ${x.faturamento ? `<span class="chip">${esc(x.faturamento)}</span>` : ''}
+            ${x.valor ? `<span class="chip">${brl(x.valor)}</span>` : ''}
+          </div>`).join('') + '</div>';
+      }).join('');
+    }
+    $('busca').oninput = render;
+    $('filtro-interesse').onchange = render;
+
+    $('board').addEventListener('click', (e) => {
+      const c = e.target.closest('.card'); if (!c) return;
+      atual = leads.find((l) => l.id === c.dataset.id);
+      $('d-nome').textContent = atual.nome;
+      $('d-info').textContent = [
+        atual.empresa && 'Empresa: ' + atual.empresa,
+        'WhatsApp: ' + atual.whatsapp,
+        atual.faturamento && 'Faturamento: ' + atual.faturamento,
+        'Interesse: ' + atual.interesse,
+        atual.mensagem && 'Desafio: ' + atual.mensagem,
+        'Chegou em ' + data(atual.created_at)
+      ].filter(Boolean).join('\n');
+      $('d-status').value = atual.status;
+      $('d-valor').value = atual.valor ?? '';
+      $('d-notas').value = atual.notas ?? '';
+      const d = atual.whatsapp.replace(/\D/g, '');
+      $('d-wa').href = 'https://wa.me/' + (d.length <= 11 ? '55' + d : d);
+      $('detalhe').showModal();
+    });
+
+    $('detalhe').addEventListener('close', async () => {
+      if ($('detalhe').returnValue !== 'save' || !atual) return;
+      await salvar(atual.id, { status: $('d-status').value, valor: $('d-valor').value || null, notas: $('d-notas').value || null });
+    });
+
+    async function salvar(id, campos) {
+      const { error } = await sb.from('leads').update(campos).eq('id', id);
+      if (error) { alert('Erro ao salvar: ' + error.message); return; }
+      Object.assign(leads.find((l) => l.id === id), campos);
+      render();
+    }
+
+    // Arrastar e soltar entre etapas
+    $('board').addEventListener('dragstart', (e) => { const c = e.target.closest('.card'); if (c) e.dataTransfer.setData('text/plain', c.dataset.id); });
+    $('board').addEventListener('dragover', (e) => { if (e.target.closest('.col')) e.preventDefault(); });
+    $('board').addEventListener('drop', (e) => {
+      const col = e.target.closest('.col'); if (!col) return;
+      e.preventDefault();
+      salvar(e.dataTransfer.getData('text/plain'), { status: col.dataset.status });
+    });
+
+    $('export').onclick = () => {
+      const cols = ['created_at', 'nome', 'whatsapp', 'empresa', 'faturamento', 'interesse', 'status', 'valor', 'mensagem', 'notas'];
+      const csv = [cols.join(';')].concat(leads.map((l) => cols.map((c) => '"' + String(l[c] ?? '').replace(/"/g, '""') + '"').join(';'))).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+      a.download = 'leads-arimo.csv';
+      a.click();
+    };
+
+    // Atualiza sozinho a cada 60s
+    setInterval(() => { if (!$('app').hidden && !$('detalhe').open) carregar(); }, 60000);
+    iniciar();
+  </script>
+</body>
+</html>

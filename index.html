@@ -3,37 +3,256 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pedro Ernesto — Inteligência Artificial, Negócios e Receita</title>
-  <meta name="description" content="Pedro Ernesto: mentoria e consultoria de IA e receita para negócios.">
-  <link rel="stylesheet" href="style.css">
+  <title>Pedro Ernesto · ARIMO — Consultoria comercial com IA para PMEs</title>
+  <meta name="description" content="Consultoria comercial e IA aplicada a vendas para pequenas e médias empresas. Processo, time e automação para transformar leads em receita previsível.">
+  <meta property="og:title" content="Pedro Ernesto · ARIMO">
+  <meta property="og:description" content="Transformo leads em receita com vendas consultivas e Inteligência Artificial.">
+  <meta property="og:image" content="assets/foto-hero.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <main class="page">
-    <header class="brand">
-      <img src="assets/header.webp" alt="Pedro Ernesto — Inteligência Artificial, Negócios, Receita" width="2000" height="667">
-    </header>
 
-    <nav class="cards" aria-label="Links principais">
-      <!-- Troque o href="#" pelo link de destino de cada card -->
-      <a class="card" href="#" id="card-arimo">
-        <img src="assets/arimo.webp" alt="ARIMO — Mentoria para empresários que querem escalar receita com IA. Conheça a mentoria" width="2000" height="667">
-      </a>
+  <!-- HERO -->
+  <header class="hero" id="topo">
+    <img class="hero__bg" src="assets/foto-hero.webp" alt="" aria-hidden="true">
+    <div class="hero__shade" aria-hidden="true"></div>
 
-      <a class="card" href="#" id="card-renda-com-ia">
-        <img src="assets/renda-com-ia.webp" alt="Renda com IA — Inteligência Artificial, Negócios, Renda Online" width="2000" height="667">
-      </a>
-      <a class="card" href="#" id="card-instagram">
-        <img src="assets/instagram.webp" alt="Instagram — Acessar o perfil" width="2000" height="667" loading="lazy">
-      </a>
-
-      <a class="card" href="#" id="card-linkedin">
-        <img src="assets/linkedin.webp" alt="LinkedIn — Acessar o perfil" width="2000" height="667" loading="lazy">
-      </a>
+    <nav class="nav" aria-label="Principal">
+      <div class="nav__links">
+        <a href="#consultoria">Consultoria</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#palestras">Palestras</a>
+      </div>
+      <a href="#topo" class="logo" aria-label="ARIMO, início">ARIMO</a>
+      <a href="#contato" class="btn btn--line btn--sm" data-interesse="consultoria">Fale comigo</a>
     </nav>
+
+    <div class="hero__content">
+      <h1>Transformo leads em receita com vendas consultivas e Inteligência Artificial.</h1>
+      <p>Para pequenas e médias empresas que já geram demanda, mas deixam dinheiro na mesa entre o primeiro contato e o contrato assinado.</p>
+      <div class="actions">
+        <a href="#contato" class="btn btn--white" data-interesse="consultoria">Quero uma consultoria <span aria-hidden="true">→</span></a>
+        <a href="#contato" class="btn btn--line" data-interesse="palestra">Contratar palestra</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- EMPRESAS -->
+    <section class="logos" aria-label="Empresas onde atuei">
+      <ul>
+        <li>Viver de IA</li>
+        <li>G4</li>
+        <li>Vá e Vença</li>
+        <li>Caporale Advogados</li>
+        <li>Eixo PI</li>
+        <li>Blue Tec</li>
+      </ul>
+    </section>
+
+    <!-- SOBRE + NÚMEROS -->
+    <section class="light about" id="sobre">
+      <span class="ghost" aria-hidden="true">SOBRE</span>
+      <div class="wrap">
+        <div class="about__grid">
+          <figure class="about__photo">
+            <img src="assets/foto-retrato.webp" alt="Pedro Ernesto" loading="lazy">
+          </figure>
+          <div class="about__text">
+            <p class="statement">Sou Pedro Ernesto, Head Comercial, Closer Sênior e palestrante. Mais de R$ 30 milhões vendidos, do outbound com lista fria à liderança de times.</p>
+            <p>Comecei em 2020 vendendo software para supermercados no interior de Goiás e passei por todas as cadeiras do funil: SDR, closer, Closer Sênior e Head Comercial. Vendi software, propriedade intelectual, serviços jurídicos, consultoria no Brasil e nos EUA e educação em IA.</p>
+            <p>No Viver de IA, empresa do ecossistema G4 que fez R$ 100 milhões no primeiro ano, vivi por dentro o método comercial por trás desse número. Hoje levo esse método, somado à IA aplicada a vendas, para empresas que querem crescer com previsibilidade.</p>
+          </div>
+        </div>
+
+        <ul class="stats">
+          <li><strong>+R$ 30 mi</strong><span>gerados em vendas</span></li>
+          <li><strong>R$ 3 mi</strong><span>vendidos sozinho em 10 meses</span></li>
+          <li><strong>R$ 1 mi</strong><span>em um único mês, com o G4</span></li>
+          <li><strong>20%</strong><span>de conversão em high ticket</span></li>
+          <li><strong>6x</strong><span>seguidas melhor closer da operação</span></li>
+          <li><strong>2x</strong><span>mais reuniões por dia com IA</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROBLEMAS -->
+    <section class="dark" id="problemas">
+      <div class="wrap">
+        <h2>Os problemas que eu resolvo</h2>
+        <p class="intro">Os gargalos que mais vejo em PMEs com demanda e potencial, mas sem uma máquina comercial.</p>
+        <ul class="problems">
+          <li><span>01</span><h3>Lead chega, mas não vira contrato</h3><p>A empresa investe em marketing, a agenda enche e a conversão não acompanha.</p></li>
+          <li><span>02</span><h3>As vendas dependem do dono</h3><p>Quando o fundador sai da negociação, o fechamento cai. Não existe processo replicável.</p></li>
+          <li><span>03</span><h3>Time sem método nem rotina</h3><p>Cada vendedor vende do seu jeito, sem script, sem cadência e sem indicador.</p></li>
+          <li><span>04</span><h3>Follow-up esquecido</h3><p>Oportunidades morrem no WhatsApp porque ninguém retoma o contato na hora certa.</p></li>
+          <li><span>05</span><h3>Trabalho manual demais</h3><p>Agendamento, qualificação e lembretes tomam o tempo que deveria ir para vender.</p></li>
+          <li><span>06</span><h3>Receita imprevisível</h3><p>Sem pipeline organizado, ninguém sabe quanto vai entrar no mês que vem.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONSULTORIA -->
+    <section class="light" id="consultoria">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="kicker">Consultoria</p>
+            <h2>Uma operação comercial que vende sem depender de você.</h2>
+            <p class="intro">Para empresas de tecnologia, SaaS, educação, infoprodutos e serviços B2B de ticket alto que já geram demanda e querem converter mais, com previsibilidade.</p>
+          </div>
+          <ol class="deliver">
+            <li><b>Diagnóstico do funil</b><span>Onde o dinheiro escapa, do lead ao fechamento.</span></li>
+            <li><b>Processo de vendas</b><span>Etapas, scripts, cadência e rotina do time.</span></li>
+            <li><b>Treinamento do time</b><span>Closers e SDRs em venda consultiva high ticket.</span></li>
+            <li><b>CRM e indicadores</b><span>Pipeline visível e metas que dá para gerenciar.</span></li>
+            <li><b>Automação e IA</b><span>Agendamento, follow-up e qualificação no automático.</span></li>
+            <li><b>Lançamentos</b><span>Estratégia comercial para picos de demanda.</span></li>
+          </ol>
+        </div>
+
+        <div class="steps">
+          <div><span>Passo 1</span><h3>Conversa de diagnóstico</h3><p>Entendo sua operação, seus números e onde estão as maiores perdas.</p></div>
+          <div><span>Passo 2</span><h3>Plano sob medida</h3><p>Prioridades claras para a realidade e o momento da sua empresa.</p></div>
+          <div><span>Passo 3</span><h3>Implementação</h3><p>Processo, time e IA rodando, com acompanhamento dos resultados.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASES -->
+    <section class="dark" id="cases">
+      <div class="wrap">
+        <h2>Resultados de quem está no campo</h2>
+        <div class="cases">
+          <article class="case">
+            <p class="case__num">R$ 3 mi <small>em 10 meses</small></p>
+            <h3>Viver de IA</h3>
+            <p>Venda one-to-one de programas de educação em IA com ticket médio de R$ 45 mil para empresários. Venda consultiva, SPIN Selling e gestão de pipeline do diagnóstico ao fechamento. <strong>20% de conversão e R$ 1 milhão em um único mês</strong> no lançamento com o G4.</p>
+          </article>
+          <article class="case">
+            <p class="case__num">15 → 30 <small>reuniões/dia</small></p>
+            <h3>Vá e Vença</h3>
+            <p>De melhor closer da operação, 6 vezes seguidas, a Head Comercial de um time de 8 pessoas. Automatizei o agendamento do inbound com IA, N8N e Make. <strong>R$ 2 milhões em contratos em 6 meses</strong> e a empresa chegando a R$ 6 milhões por ano, metade em dólar.</p>
+          </article>
+          <article class="case">
+            <p class="case__num">7–10 <small>contratos/mês</small></p>
+            <h3>Caporale Advogados</h3>
+            <p>Venda consultiva de direito empresarial: diagnóstico, tradução do risco jurídico em impacto no negócio e negociação de honorários, com pipeline e CRM organizados.</p>
+          </article>
+          <article class="case">
+            <p class="case__num">8 <small>contratos/mês</small></p>
+            <h3>Eixo Propriedade Intelectual</h3>
+            <p>De SDR, com 4 a 6 reuniões agendadas por dia e recuperação de no-show, a closer na venda de registro de marcas e patentes.</p>
+          </article>
+          <article class="case">
+            <p class="case__num">15 <small>contratos em 8 meses</small></p>
+            <h3>Blue Tec</h3>
+            <p>Outbound com lista fria, sem demanda pronta, vendendo software de gestão para supermercados. O começo de tudo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAJETÓRIA -->
+    <section class="light" id="trajetoria">
+      <div class="wrap">
+        <div class="split split--top">
+          <div>
+            <p class="kicker">Trajetória</p>
+            <h2>Passei por todas as cadeiras do funil.</h2>
+          </div>
+          <ol class="timeline">
+            <li><time>2026</time><div><b>Viver de IA</b><span>Senior Closer B2B · Educação e soluções em IA</span></div></li>
+            <li><time>2025</time><div><b>Vá e Vença Soluções</b><span>Head Comercial · Consultoria fitness, Brasil e EUA</span></div></li>
+            <li><time>2024</time><div><b>Vá e Vença Soluções</b><span>Senior Closer · Consultoria fitness, Brasil e EUA</span></div></li>
+            <li><time>2023</time><div><b>Caporale Advogados</b><span>Senior Closer · Direito empresarial</span></div></li>
+            <li><time>2022</time><div><b>Eixo Propriedade Intelectual</b><span>SDR → Closer · Marcas e patentes</span></div></li>
+            <li><time>2020</time><div><b>Blue Tec</b><span>Aprendiz Comercial · Software para supermercados</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALESTRAS -->
+    <section class="dark" id="palestras">
+      <div class="wrap talk">
+        <figure class="talk__photo">
+          <img src="assets/foto-palestra.webp" alt="Pedro Ernesto palestrando" loading="lazy">
+        </figure>
+        <div>
+          <p class="kicker">Palestras</p>
+          <h2>Vendas e IA na prática, com números reais.</h2>
+          <p class="intro">Para eventos de negócios, convenções de vendas e times comerciais.</p>
+          <ul class="topics">
+            <li>IA aplicada ao crescimento das empresas</li>
+            <li>Como vender high ticket no one-to-one</li>
+            <li>De SDR a Head Comercial: lições de todo o funil</li>
+            <li>Automação e IA para escalar o time comercial</li>
+          </ul>
+          <p class="muted">Palestra, workshop para times comerciais, painéis e podcasts.</p>
+          <a href="#contato" class="btn btn--white" data-interesse="palestra">Contratar palestra <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="light" id="contato">
+      <div class="wrap contact">
+        <div>
+          <h2>Vamos transformar sua demanda em receita?</h2>
+          <p class="intro">Conte como está sua operação comercial hoje. Em uma conversa de diagnóstico, eu te mostro onde está o dinheiro que você ainda não está fechando.</p>
+          <ul class="channels">
+            <li><span>WhatsApp</span><a href="https://wa.me/5511927916052" target="_blank" rel="noopener">(11) 92791-6052</a></li>
+            <li><span>E-mail</span><a href="mailto:contato@pedroernesto.tech">contato@pedroernesto.tech</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="lead-form" novalidate>
+          <div class="seg" role="radiogroup" aria-label="Interesse">
+            <label><input type="radio" name="interesse" value="consultoria" checked><span>Consultoria</span></label>
+            <label><input type="radio" name="interesse" value="palestra"><span>Palestra</span></label>
+          </div>
+          <label class="field"><span>Nome</span><input name="nome" autocomplete="name" required maxlength="120"></label>
+          <label class="field"><span>WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required maxlength="20"></label>
+          <label class="field"><span>Empresa</span><input name="empresa" autocomplete="organization" maxlength="120"></label>
+          <label class="field"><span>Faturamento mensal</span>
+            <select name="faturamento">
+              <option value="">Selecione</option>
+              <option>Até R$ 50 mil</option>
+              <option>R$ 50 mil a R$ 200 mil</option>
+              <option>R$ 200 mil a R$ 1 milhão</option>
+              <option>Acima de R$ 1 milhão</option>
+            </select>
+          </label>
+          <label class="field field--full"><span>Maior desafio comercial hoje <small>(opcional)</small></span><textarea name="mensagem" rows="3" maxlength="1000"></textarea></label>
+          <label class="hp" aria-hidden="true">Site <input name="site" tabindex="-1" autocomplete="off"></label>
+          <button class="btn btn--black" type="submit">Agendar diagnóstico <span aria-hidden="true">→</span></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <p>Copyright © 2026 Pedro Ernesto. Todos os direitos reservados.</p>
+    <div class="wrap footer__inner">
+      <a href="#topo" class="logo">ARIMO</a>
+      <nav aria-label="Rodapé">
+        <a href="#consultoria">Consultoria</a>
+        <a href="#palestras">Palestras</a>
+        <a href="links/">Links</a>
+      </nav>
+      <p>© 2026 Pedro Ernesto · ARIMO</p>
+    </div>
   </footer>
+
+  <script>
+    window.ARIMO_CONFIG = {
+      leadEndpoint: "https://wrwhqbhoyrpmfjqhboyk.supabase.co/functions/v1/novo-lead"
+    };
+  </script>
+  <script src="site.js" defer></script>
 </body>
 </html>
