@@ -25,9 +25,9 @@
 
   // Aparecer ao rolar
   var groups = [
-    '.hero__text > *', '.hero__visual', '.impact__photo', '.impact__grid > div > *',
-    '.head', '.method li', '.light__cta', '.grid-cards', '.label', '.gains li', '.steps',
-    '.notes', '.cases-sec .center', '.talk__media', '.talk__text > *', '.about__photo', '.about > div > *',
+    '.hero__title > *', '.hero__globe', '.hero__side', '.impact__photo', '.impact__text > *',
+    '.light__head', '.phone-stage', '.light__foot', '.split-head', '.rows li', '.deliver .tag', '.gains li', '.how',
+    '.cases-head', '.notes', '.section > .center', '.talk__media', '.talk > div:last-child > *', '.about__photo', '.about > div > *',
     '.contact > div > *', '.form', '.page-hero .wrap > *', '.cs__meta', '.cs__grid > div:last-child > *', '.cta-band .wrap > *'
   ];
   groups.forEach(function (sel) {
@@ -59,7 +59,7 @@
 
   // Contagem dos números
   if (reduce || !hasIO) return;
-  var nums = document.querySelectorAll('.chip strong, .bignums strong, .cs__results strong, .note__num');
+  var nums = document.querySelectorAll('.bignums strong, .hero__stat strong, .cs__results strong');
   var countIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
