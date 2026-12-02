@@ -2,33 +2,37 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04070d">
   <title>Cases · Pedro Ernesto · ARIMO</title>
   <meta name="description" content="Cases de vendas consultivas e IA de Pedro Ernesto: o desafio, o que foi feito e os resultados de cada operação.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../site.css">
 </head>
 <body>
 
   <header class="nav" id="topo">
     <div class="nav__inner">
-      <a href="../" class="logo" aria-label="ARIMO, início"><img src="../assets/logo-arimo-dark.png" alt="ARIMO" width="120" height="29"></a>
-      <nav class="nav__links" aria-label="Seções">
+      <a href="../" class="logo" aria-label="ARIMO, início"><img src="../assets/logo-arimo-white.png" alt="ARIMO" width="110" height="26"></a>
+      <nav class="nav__links" id="menu" aria-label="Seções">
+        <a href="../#metodo">Método</a>
         <a href="../#consultoria">Consultoria</a>
-        <a href="./" aria-current="page" style="color:var(--ink);font-weight:500">Cases</a>
+        <a href="./" aria-current="page">Cases</a>
         <a href="../#palestras">Palestras</a>
         <a href="../#sobre">Sobre</a>
+        <a href="../#contato" class="nav__menu-cta">Agendar diagnóstico</a>
       </nav>
-      <a href="../#contato" class="btn btn--dark btn--sm">Agendar diagnóstico</a>
+      <a href="../#contato" class="btn btn--white btn--sm nav__cta">Agendar diagnóstico <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="nav__toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </header>
 
   <main>
     <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow">Cases</p>
+        <span class="pill"><i></i>Cases</span>
         <h1>O que eu fiz e os resultados que entreguei em cada operação.</h1>
         <p class="lede">De outbound com lista fria a vendas high ticket de R$ 45 mil, em mercados B2B e B2C, no Brasil e nos Estados Unidos.</p>
         <nav class="case-index" aria-label="Ir para o case">
@@ -232,8 +236,8 @@
         <h2>O próximo case pode ser o da sua empresa.</h2>
         <p>Em uma conversa de diagnóstico, eu mostro onde está o dinheiro que a sua operação ainda não está fechando.</p>
         <div class="actions">
-          <a href="../#contato" class="btn btn--white">Agendar diagnóstico <span aria-hidden="true">→</span></a>
-          <a href="https://wa.me/5511927916052?text=Ol%C3%A1%2C%20Pedro!%20Vi%20seus%20cases%20no%20site." class="btn btn--line" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a href="../#contato" class="btn btn--white">Agendar diagnóstico <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://wa.me/5511927916052?text=Ol%C3%A1%2C%20Pedro!%20Vi%20seus%20cases%20no%20site." class="btn btn--ghost" target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
       </div>
     </section>

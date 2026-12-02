@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04070d">
   <title>Pedro Ernesto · ARIMO — Consultoria comercial e IA para PMEs</title>
   <meta name="description" content="Consultoria comercial e IA aplicada a vendas para pequenas e médias empresas. Processo, time e automação para transformar leads em receita previsível.">
   <meta property="og:title" content="Pedro Ernesto · ARIMO">
@@ -10,158 +11,188 @@
   <meta property="og:image" content="assets/foto-hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
   <header class="nav" id="topo">
     <div class="nav__inner">
-      <a href="#topo" class="logo" aria-label="ARIMO, início"><img src="assets/logo-arimo-dark.png" alt="ARIMO" width="120" height="29"></a>
-      <nav class="nav__links" aria-label="Seções">
+      <a href="#topo" class="logo" aria-label="ARIMO, início"><img src="assets/logo-arimo-white.png" alt="ARIMO" width="110" height="26"></a>
+      <nav class="nav__links" id="menu" aria-label="Seções">
+        <a href="#metodo">Método</a>
         <a href="#consultoria">Consultoria</a>
         <a href="cases/">Cases</a>
         <a href="#palestras">Palestras</a>
         <a href="#sobre">Sobre</a>
+        <a href="#contato" class="nav__menu-cta" data-interesse="consultoria">Agendar diagnóstico</a>
       </nav>
-      <a href="#contato" class="btn btn--dark btn--sm" data-interesse="consultoria">Agendar diagnóstico</a>
+      <a href="#contato" class="btn btn--white btn--sm nav__cta" data-interesse="consultoria">Agendar diagnóstico <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="nav__toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </header>
 
   <main>
     <!-- HERO -->
     <section class="hero">
+      <span class="hero__ghost" aria-hidden="true">ARIMO</span>
       <div class="wrap hero__grid">
         <div class="hero__text">
-          <p class="eyebrow">Consultoria comercial · IA aplicada a vendas</p>
-          <h1>Transformo leads em receita com vendas consultivas e Inteligência Artificial.</h1>
-          <p class="hero__sub">Para pequenas e médias empresas que já geram demanda, mas deixam dinheiro na mesa entre o primeiro contato e o contrato assinado.</p>
+          <span class="pill"><i></i>Consultoria comercial com IA</span>
+          <h1>Transformo leads em receita com vendas consultivas e <span class="hl">Inteligência Artificial.</span></h1>
+          <p class="hero__sub">Para pequenas e médias empresas que já geram demanda, mas perdem vendas entre o primeiro contato e o contrato assinado.</p>
           <div class="actions">
-            <a href="#contato" class="btn btn--dark" data-interesse="consultoria">Quero uma consultoria <span aria-hidden="true">→</span></a>
-            <a href="#contato" class="btn btn--line" data-interesse="palestra">Contratar palestra</a>
+            <a href="#contato" class="btn btn--white" data-interesse="consultoria">Quero uma consultoria <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="#contato" class="btn btn--ghost" data-interesse="palestra">Contratar palestra</a>
           </div>
-          <dl class="proof">
-            <div><dt>+R$ 30 mi</dt><dd>gerados em vendas</dd></div>
-            <div><dt>20%</dt><dd>de conversão high ticket</dd></div>
-            <div><dt>2x</dt><dd>mais reuniões com IA</dd></div>
-          </dl>
         </div>
-        <figure class="hero__photo">
-          <img src="assets/foto-hero.jpg" alt="Pedro Ernesto, consultor comercial" width="1131" height="1391">
-          <figcaption><strong>Pedro Ernesto</strong><span>Head Comercial · Closer Sênior · Palestrante</span></figcaption>
-        </figure>
+        <div class="hero__visual">
+          <figure class="photo-card">
+            <img src="assets/foto-hero.jpg" alt="Pedro Ernesto, consultor comercial" width="1080" height="1334">
+            <figcaption><img src="assets/logo-arimo-white.png" alt="" width="80" height="19"><span>Pedro Ernesto · Head Comercial</span></figcaption>
+          </figure>
+          <div class="chip chip--a"><strong>+R$ 30 mi</strong><span>gerados em vendas</span></div>
+          <div class="chip chip--b"><strong>20%</strong><span>conversão high ticket</span></div>
+        </div>
       </div>
     </section>
 
-    <!-- SIGNIFICADO ARIMO -->
-    <section class="section arimo" id="arimo">
+    <!-- IMPACTO / NÚMEROS -->
+    <section class="section impact" aria-labelledby="impact-title">
+      <div class="wrap impact__grid">
+        <figure class="photo-card impact__photo">
+          <img src="assets/foto-palestra.jpg" alt="Pedro Ernesto palestrando" width="1100" height="1650" loading="lazy">
+          <figcaption><img src="assets/logo-arimo-white.png" alt="" width="80" height="19"></figcaption>
+        </figure>
+        <div>
+          <h2 id="impact-title">Vendas consultivas com método, <span class="hl">e a IA cuidando do resto.</span></h2>
+          <p class="sub">Números de quem passou por todas as cadeiras do funil, de SDR a Head Comercial.</p>
+          <ul class="bignums">
+            <li><strong>6x</strong><span>seguidas eleito o melhor closer da operação</span></li>
+            <li><strong>R$ 3 mi</strong><span>vendidos sozinho em 10 meses, no one-to-one</span></li>
+            <li><strong>+R$ 30 mi</strong><span>gerados em vendas ao longo da carreira</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÉTODO ARIMO (seção clara) -->
+    <section class="section light" id="metodo">
       <div class="wrap">
         <div class="head head--split">
-          <div>
-            <p class="eyebrow">O método</p>
-            <h2>ARIMO é o caminho para transformar demanda em receita.</h2>
-          </div>
-          <p>Cada letra é uma etapa do trabalho que faço dentro da operação comercial da sua empresa.</p>
+          <h2>Cada letra, <span class="hl">uma etapa.</span><br>Esse é o método ARIMO.</h2>
+          <p>O caminho que aplico dentro da operação comercial da sua empresa para transformar demanda em receita.</p>
         </div>
-        <ol class="arimo__list">
-          <li><b>A</b><h3>Aceleração</h3><p>Encurtar o caminho entre o lead e o contrato, com ritmo e cadência.</p></li>
-          <li><b>R</b><h3>Resultado</h3><p>Foco em receita fechada, com metas claras e números acompanhados.</p></li>
-          <li><b>I</b><h3>Inteligência</h3><p>IA e dados aplicados a agendamento, qualificação e follow-up.</p></li>
-          <li><b>M</b><h3>Metodologia</h3><p>Processo de venda consultiva replicável, que não depende do dono.</p></li>
-          <li><b>O</b><h3>Otimização</h3><p>Melhoria contínua do funil, do script e do time a cada ciclo.</p></li>
+        <ol class="method">
+          <li><b>A</b><div><h3>Aceleração</h3><p>Encurtar o caminho entre o lead e o contrato, com ritmo e cadência.</p></div></li>
+          <li><b>R</b><div><h3>Resultado</h3><p>Foco em receita fechada, com metas claras e números acompanhados.</p></div></li>
+          <li><b>I</b><div><h3>Inteligência</h3><p>IA e dados aplicados a agendamento, qualificação e follow-up.</p></div></li>
+          <li><b>M</b><div><h3>Metodologia</h3><p>Processo de venda consultiva replicável, que não depende do dono.</p></div></li>
+          <li><b>O</b><div><h3>Otimização</h3><p>Melhoria contínua do funil, do script e do time a cada ciclo.</p></div></li>
         </ol>
+        <div class="light__cta">
+          <a href="#contato" class="btn btn--dark" data-interesse="consultoria">Aplicar o método na minha empresa <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
     <!-- PROBLEMAS -->
-    <section class="section section--dark" id="problemas">
+    <section class="section" id="problemas">
       <div class="wrap">
         <div class="head head--split">
-          <h2>O que trava o crescimento comercial de uma PME</h2>
+          <h2>O que trava o comercial <span class="hl">de uma PME.</span></h2>
           <p>Os gargalos que mais encontro em empresas com demanda e potencial, mas sem uma máquina de vendas.</p>
         </div>
-        <ul class="problems">
-          <li><h3>Lead chega, mas não vira contrato</h3><p>O marketing funciona, a agenda enche e a conversão não acompanha.</p></li>
-          <li><h3>As vendas dependem do dono</h3><p>Quando o fundador sai da negociação, o fechamento cai.</p></li>
-          <li><h3>Time sem método nem rotina</h3><p>Cada vendedor vende de um jeito, sem script, cadência ou indicador.</p></li>
-          <li><h3>Follow-up esquecido</h3><p>Oportunidades morrem no WhatsApp por falta de retomada na hora certa.</p></li>
-          <li><h3>Trabalho manual demais</h3><p>Agendar, qualificar e lembrar consome o tempo que deveria ir para vender.</p></li>
-          <li><h3>Receita imprevisível</h3><p>Sem pipeline organizado, ninguém sabe quanto entra no mês que vem.</p></li>
+        <ul class="grid-cards">
+          <li class="glass"><span class="idx">[ 01 ]</span><h3>Lead chega, mas não vira contrato</h3><p>O marketing funciona, a agenda enche e a conversão não acompanha.</p></li>
+          <li class="glass"><span class="idx">[ 02 ]</span><h3>As vendas dependem do dono</h3><p>Quando o fundador sai da negociação, o fechamento cai.</p></li>
+          <li class="glass"><span class="idx">[ 03 ]</span><h3>Time sem método nem rotina</h3><p>Cada vendedor vende de um jeito, sem script, cadência ou indicador.</p></li>
+          <li class="glass"><span class="idx">[ 04 ]</span><h3>Follow-up esquecido</h3><p>Oportunidades morrem no WhatsApp por falta de retomada na hora certa.</p></li>
+          <li class="glass"><span class="idx">[ 05 ]</span><h3>Trabalho manual demais</h3><p>Agendar, qualificar e lembrar consome o tempo que deveria ir para vender.</p></li>
+          <li class="glass"><span class="idx">[ 06 ]</span><h3>Receita imprevisível</h3><p>Sem pipeline organizado, ninguém sabe quanto entra no mês que vem.</p></li>
         </ul>
+        <p class="swipe-hint" aria-hidden="true">Deslize para ver mais</p>
       </div>
     </section>
 
     <!-- CONSULTORIA -->
-    <section class="section" id="consultoria">
+    <section class="section section--glow" id="consultoria">
       <div class="wrap">
-        <div class="head">
-          <p class="eyebrow">Consultoria</p>
-          <h2>Uma operação comercial que vende com previsibilidade, sem depender de você.</h2>
-          <p class="lede">Para empresas de tecnologia, SaaS, educação, infoprodutos e serviços B2B de ticket alto que já geram demanda e querem converter mais.</p>
+        <div class="head head--split">
+          <div>
+            <span class="pill"><i></i>Consultoria</span>
+            <h2>Uma operação comercial que vende <span class="hl">sem depender de você.</span></h2>
+          </div>
+          <p>Para empresas de tecnologia, SaaS, educação, infoprodutos e serviços B2B de ticket alto que já geram demanda.</p>
         </div>
 
-        <div class="services">
-          <article><span>01</span><h3>Diagnóstico do funil</h3><p>Mapeamos onde o dinheiro escapa, do lead ao fechamento.</p></article>
-          <article><span>02</span><h3>Processo de vendas</h3><p>Etapas, scripts, cadência e rotina clara para o time.</p></article>
-          <article><span>03</span><h3>Treinamento do time</h3><p>Closers e SDRs preparados para venda consultiva high ticket.</p></article>
-          <article><span>04</span><h3>CRM e indicadores</h3><p>Pipeline visível e metas que dá para gerenciar toda semana.</p></article>
-          <article><span>05</span><h3>Automação e IA</h3><p>Agendamento, follow-up e qualificação rodando no automático.</p></article>
-          <article><span>06</span><h3>Estratégia de lançamentos</h3><p>Operação comercial preparada para picos de demanda.</p></article>
-        </div>
+        <h3 class="label">O que eu entrego</h3>
+        <ul class="grid-cards grid-cards--tight">
+          <li class="glass"><span class="idx">01</span><h3>Diagnóstico do funil</h3><p>Onde o dinheiro escapa, do lead ao fechamento.</p></li>
+          <li class="glass"><span class="idx">02</span><h3>Processo de vendas</h3><p>Etapas, scripts, cadência e rotina para o time.</p></li>
+          <li class="glass"><span class="idx">03</span><h3>Treinamento do time</h3><p>Closers e SDRs em venda consultiva high ticket.</p></li>
+          <li class="glass"><span class="idx">04</span><h3>CRM e indicadores</h3><p>Pipeline visível e metas gerenciadas toda semana.</p></li>
+          <li class="glass"><span class="idx">05</span><h3>Automação e IA</h3><p>Agendamento, follow-up e qualificação no automático.</p></li>
+          <li class="glass"><span class="idx">06</span><h3>Lançamentos</h3><p>Operação comercial pronta para picos de demanda.</p></li>
+        </ul>
+        <p class="swipe-hint" aria-hidden="true">Deslize para ver mais</p>
 
-        <div class="benefits">
-          <h3>O que a sua empresa ganha</h3>
-          <ul>
-            <li><strong>Mais contratos com os mesmos leads</strong><span>Conversão maior sem precisar aumentar o investimento em marketing.</span></li>
-            <li><strong>Receita previsível</strong><span>Pipeline e indicadores para saber quanto entra no mês que vem.</span></li>
-            <li><strong>Vendas sem depender do dono</strong><span>Processo replicável e time preparado para fechar sozinho.</span></li>
-            <li><strong>Time mais produtivo</strong><span>IA cuidando de agendamento e follow-up, vendedor focado em vender.</span></li>
-          </ul>
-        </div>
+        <h3 class="label">O que a sua empresa ganha</h3>
+        <ul class="gains">
+          <li><strong>+ Contratos</strong><span>com os mesmos leads, sem aumentar o investimento em marketing.</span></li>
+          <li><strong>Previsibilidade</strong><span>pipeline e indicadores para saber quanto entra no mês que vem.</span></li>
+          <li><strong>Autonomia</strong><span>processo replicável e time que fecha sem depender do dono.</span></li>
+          <li><strong>Produtividade</strong><span>IA no agendamento e no follow-up, vendedor focado em vender.</span></li>
+        </ul>
 
-        <div class="process">
-          <div class="process__intro">
+        <div class="steps">
+          <div class="steps__head">
             <h3>Como funciona</h3>
-            <a href="#contato" class="btn btn--dark" data-interesse="consultoria">Agendar diagnóstico <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="btn btn--white" data-interesse="consultoria">Agendar diagnóstico <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
           <ol>
-            <li><b>Conversa de diagnóstico</b><span>Entendo sua operação, seus números e onde estão as maiores perdas.</span></li>
-            <li><b>Plano sob medida</b><span>Prioridades claras para a realidade e o momento da empresa.</span></li>
-            <li><b>Implementação e acompanhamento</b><span>Processo, time e IA rodando, com resultados medidos.</span></li>
+            <li><span>01</span><b>Conversa de diagnóstico</b><p>Entendo sua operação, seus números e onde estão as maiores perdas.</p></li>
+            <li><span>02</span><b>Plano sob medida</b><p>Prioridades claras para a realidade e o momento da empresa.</p></li>
+            <li><span>03</span><b>Implementação</b><p>Processo, time e IA rodando, com resultados medidos.</p></li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- CASES (prévia) -->
-    <section class="section section--soft" id="cases">
+    <!-- CASES -->
+    <section class="section cases-sec" id="cases">
+      <span class="cases-sec__ghost" aria-hidden="true">CASES</span>
+      <div class="cases-sec__spot" aria-hidden="true"></div>
       <div class="wrap">
         <div class="head head--split">
-          <div>
-            <p class="eyebrow">Cases</p>
-            <h2>Resultados reais, em operações reais.</h2>
-          </div>
-          <p>O detalhe de cada operação: o desafio, o que eu fiz e os números que vieram.</p>
+          <h2>De lista fria a <span class="hl">R$ 3 milhões.</span></h2>
+          <p>Cada case com o desafio, o que eu fiz e os números que vieram.</p>
         </div>
-        <div class="cases">
-          <a class="case" href="cases/#viver-de-ia">
-            <span class="case__tag">Educação em IA · B2B</span>
-            <span class="case__num">R$ 3 mi</span>
-            <span class="case__title">Viver de IA</span>
-            <span class="case__line">vendidos sozinho em 10 meses no one-to-one</span>
-            <span class="case__more">Ver case <span aria-hidden="true">→</span></span>
+        <div class="notes">
+          <a class="note" href="cases/#viver-de-ia">
+            <span class="note__pin" aria-hidden="true"></span>
+            <span class="note__idx">[ 01 ]</span>
+            <span class="note__num">R$ 3 mi</span>
+            <span class="note__text">vendidos sozinho em 10 meses, com 20% de conversão e R$ 1 mi em um único mês com o G4.</span>
+            <span class="note__title">Viver de IA</span>
           </a>
-          <a class="case" href="cases/#va-e-venca">
-            <span class="case__tag">Consultoria · Brasil e EUA</span>
-            <span class="case__num">15 → 30</span>
-            <span class="case__title">Vá e Vença</span>
-            <span class="case__line">reuniões por dia com automação e IA</span>
-            <span class="case__more">Ver case <span aria-hidden="true">→</span></span>
+          <a class="note" href="cases/#va-e-venca">
+            <span class="note__pin" aria-hidden="true"></span>
+            <span class="note__idx">[ 02 ]</span>
+            <span class="note__num">15 → 30</span>
+            <span class="note__text">reuniões por dia com IA, N8N e Make. De melhor closer a Head Comercial de 8 pessoas.</span>
+            <span class="note__title">Vá e Vença</span>
           </a>
-          <a class="case case--cta" href="cases/">
-            <span class="case__title">Veja todos os cases, com o que foi feito e os resultados.</span>
-            <span class="case__more">Ver todos os cases <span aria-hidden="true">→</span></span>
+          <a class="note" href="cases/#caporale">
+            <span class="note__pin" aria-hidden="true"></span>
+            <span class="note__idx">[ 03 ]</span>
+            <span class="note__num">7 a 10</span>
+            <span class="note__text">contratos por mês na venda consultiva de serviços jurídicos para empresários.</span>
+            <span class="note__title">Caporale Advogados</span>
           </a>
+        </div>
+        <div class="center">
+          <a href="cases/" class="btn btn--white">Ver todos os cases <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -170,61 +201,48 @@
     <section class="section" id="palestras">
       <div class="wrap talk">
         <div class="talk__media">
-          <figure class="talk__main">
-            <img src="assets/foto-palestra.jpg" alt="Pedro Ernesto palestrando" width="1100" height="1650" loading="lazy">
-          </figure>
-          <figure class="talk__small">
-            <img src="assets/foto-palestra-2.jpg" alt="Pedro Ernesto em palestra sobre venda consultiva" width="900" height="1028" loading="lazy">
-          </figure>
-          <figure class="talk__small">
-            <img src="assets/foto-palestra-3.jpg" alt="Pedro Ernesto falando ao público" width="900" height="1350" loading="lazy">
-          </figure>
+          <figure class="photo-card talk__main"><img src="assets/foto-palestra.jpg" alt="Pedro Ernesto palestrando" width="1100" height="1650" loading="lazy"></figure>
+          <figure class="photo-card"><img src="assets/foto-palestra-2.jpg" alt="Pedro Ernesto em palestra sobre venda consultiva" width="900" height="1028" loading="lazy"></figure>
+          <figure class="photo-card"><img src="assets/foto-palestra-3.jpg" alt="Pedro Ernesto falando ao público" width="900" height="1350" loading="lazy"></figure>
         </div>
         <div class="talk__text">
-          <p class="eyebrow">Palestras</p>
-          <h2>Vendas e IA na prática, com números de quem está no campo.</h2>
-          <p class="lede">Conteúdo direto para eventos de negócios, convenções de vendas e times comerciais.</p>
+          <span class="pill"><i></i>Palestras</span>
+          <h2>Vendas e IA na prática, <span class="hl">com números reais.</span></h2>
+          <p class="sub">Para eventos de negócios, convenções de vendas e times comerciais.</p>
           <ul class="topics">
-            <li>IA aplicada ao crescimento das empresas</li>
-            <li>Como vender high ticket no one-to-one</li>
-            <li>De SDR a Head Comercial: lições de todo o funil</li>
-            <li>Automação e IA para escalar o time comercial</li>
+            <li><span>01</span>IA aplicada ao crescimento das empresas</li>
+            <li><span>02</span>Como vender high ticket no one-to-one</li>
+            <li><span>03</span>De SDR a Head Comercial: lições de todo o funil</li>
+            <li><span>04</span>Automação e IA para escalar o time comercial</li>
           </ul>
-          <p class="muted">Formatos: palestra, workshop para times comerciais, painéis e podcasts.</p>
+          <p class="muted">Palestra, workshop para times comerciais, painéis e podcasts.</p>
           <div class="actions">
-            <a href="#contato" class="btn btn--dark" data-interesse="palestra">Contratar palestra <span aria-hidden="true">→</span></a>
-            <a href="https://wa.me/5511927916052?text=Ol%C3%A1%2C%20Pedro!%20Quero%20saber%20sobre%20palestras." class="btn btn--line" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a href="#contato" class="btn btn--white" data-interesse="palestra">Contratar palestra <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="https://wa.me/5511927916052?text=Ol%C3%A1%2C%20Pedro!%20Quero%20saber%20sobre%20palestras." class="btn btn--ghost" target="_blank" rel="noopener">Falar no WhatsApp</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SOBRE -->
-    <section class="section section--soft about" id="sobre">
-      <span class="ghost" aria-hidden="true">SOBRE</span>
-      <div class="wrap about__grid">
-        <figure class="about__photo">
-          <img src="assets/foto-thiago-concer.jpg" alt="Pedro Ernesto ao lado de Thiago Concer" width="1657" height="2000" loading="lazy">
-          <figcaption>Com Thiago Concer, referência nacional em vendas.</figcaption>
+    <section class="section section--glow" id="sobre">
+      <div class="wrap about">
+        <figure class="photo-card about__photo">
+          <img src="assets/foto-thiago-concer.jpg" alt="Pedro Ernesto ao lado de Thiago Concer" width="1200" height="1448" loading="lazy">
+          <figcaption><span>Com Thiago Concer, referência nacional em vendas</span></figcaption>
         </figure>
         <div>
-          <p class="eyebrow">Sobre mim · Trajetória</p>
-          <p class="statement">Passei por todas as cadeiras do funil, de SDR a Head Comercial. Hoje uno essa experiência à IA aplicada a vendas.</p>
+          <span class="pill"><i></i>Sobre · Trajetória</span>
+          <h2>Passei por todas as cadeiras do funil. <span class="hl">Hoje uno isso à IA.</span></h2>
           <p class="muted">Comecei em 2020 no outbound com lista fria, vendendo software para supermercados no interior de Goiás. Vendi propriedade intelectual, serviços jurídicos, consultoria no Brasil e nos EUA e educação em IA.</p>
           <p class="muted">No Viver de IA, empresa do ecossistema G4 que fez R$ 100 milhões no primeiro ano, vivi por dentro o método comercial por trás desse número. É esse método que levo para as empresas que atendo.</p>
           <ol class="path">
-            <li><span>2020</span>Aprendiz Comercial · Blue Tec</li>
-            <li><span>2022</span>SDR → Closer · Eixo Propriedade Intelectual</li>
-            <li><span>2023</span>Senior Closer · Caporale Advogados</li>
-            <li><span>2024</span>Senior Closer → Head Comercial · Vá e Vença</li>
-            <li><span>2026</span>Senior Closer B2B · Viver de IA</li>
+            <li><span>2020</span><b>Aprendiz Comercial</b><em>Blue Tec</em></li>
+            <li><span>2022</span><b>SDR → Closer</b><em>Eixo Propriedade Intelectual</em></li>
+            <li><span>2023</span><b>Senior Closer</b><em>Caporale Advogados</em></li>
+            <li><span>2024</span><b>Senior Closer → Head Comercial</b><em>Vá e Vença</em></li>
+            <li><span>2026</span><b>Senior Closer B2B</b><em>Viver de IA</em></li>
           </ol>
-          <ul class="stats">
-            <li><strong>+R$ 30 mi</strong><span>em vendas na carreira</span></li>
-            <li><strong>R$ 1 mi</strong><span>em um único mês, com o G4</span></li>
-            <li><strong>6x</strong><span>seguidas melhor closer</span></li>
-            <li><strong>8</strong><span>pessoas lideradas como Head</span></li>
-          </ul>
         </div>
       </div>
     </section>
@@ -233,17 +251,17 @@
     <section class="section" id="contato">
       <div class="wrap contact">
         <div>
-          <p class="eyebrow">Contato</p>
-          <h2>Vamos transformar sua demanda em receita?</h2>
-          <p class="lede">Conte como está sua operação comercial hoje. Na conversa de diagnóstico, eu mostro onde está o dinheiro que você ainda não está fechando.</p>
+          <span class="pill"><i></i>Contato</span>
+          <h2>Vamos transformar sua demanda <span class="hl">em receita?</span></h2>
+          <p class="sub">Conte como está sua operação comercial hoje. Na conversa de diagnóstico, eu mostro onde está o dinheiro que você ainda não está fechando.</p>
           <ul class="channels">
             <li><span>WhatsApp</span><a href="https://wa.me/5511927916052?text=Ol%C3%A1%2C%20Pedro!%20Vim%20pelo%20site%20e%20quero%20contratar%20sua%20consultoria." target="_blank" rel="noopener">(11) 92791-6052</a></li>
             <li><span>E-mail</span><a href="mailto:contato@pedroernesto.pro">contato@pedroernesto.pro</a></li>
-            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pedroernestobr/" target="_blank" rel="noopener">linkedin.com/in/pedroernestobr</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pedroernestobr/" target="_blank" rel="noopener">/in/pedroernestobr</a></li>
           </ul>
         </div>
 
-        <form class="form" id="lead-form" novalidate>
+        <form class="form glass" id="lead-form" novalidate>
           <div class="seg" role="radiogroup" aria-label="Interesse">
             <label><input type="radio" name="interesse" value="consultoria" checked><span>Consultoria</span></label>
             <label><input type="radio" name="interesse" value="palestra"><span>Palestra</span></label>
@@ -262,7 +280,7 @@
           </label>
           <label class="field field--full"><span>Maior desafio comercial hoje <small>(opcional)</small></span><textarea name="mensagem" rows="3" maxlength="1000"></textarea></label>
           <label class="hp" aria-hidden="true">Site <input name="site" tabindex="-1" autocomplete="off"></label>
-          <button class="btn btn--dark" type="submit">Enviar e agendar diagnóstico <span aria-hidden="true">→</span></button>
+          <button class="btn btn--white" type="submit">Enviar e agendar diagnóstico <span class="arrow" aria-hidden="true">↗</span></button>
           <p class="form__note">Resposta pelo WhatsApp em até 1 dia útil.</p>
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
@@ -272,7 +290,7 @@
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <a href="#topo" class="logo"><img src="assets/logo-arimo-white.png" alt="ARIMO" width="110" height="26"></a>
+      <a href="#topo" class="logo"><img src="assets/logo-arimo-white.png" alt="ARIMO" width="100" height="24"></a>
       <nav aria-label="Rodapé">
         <a href="#consultoria">Consultoria</a>
         <a href="cases/">Cases</a>
@@ -287,7 +305,6 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
     <span>Quero contratar sua consultoria</span>
   </a>
-
 
   <script>
     window.ARIMO_CONFIG = {

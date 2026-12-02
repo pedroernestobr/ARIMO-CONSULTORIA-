@@ -1,53 +1,72 @@
-// Animações leves: aparecer ao rolar, sombra no menu e contagem dos números
+// Interações: menu mobile, aparecer ao rolar, contagem dos números e botão do WhatsApp
 (function () {
   var doc = document.documentElement;
   doc.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
 
-  var groups = [
-    '.hero__text > *', '.hero__photo',
-    '.head', '.arimo__list li', '.problems li', '.services article', '.benefits', '.process',
-    '.cases .case', '.talk__media figure', '.talk__text > *', '.about__photo', '.about__grid > div > *',
-    '.contact > div > *', '.form', '.page-hero .wrap > *', '.cs__meta', '.cs__grid > div:last-child > *', '.cta-band .wrap > *'
-  ];
-  groups.forEach(function (sel) {
-    var list = document.querySelectorAll(sel);
-    list.forEach(function (el, i) {
-      if (el.hasAttribute('data-reveal')) return;
-      el.setAttribute('data-reveal', '');
-      el.style.setProperty('--d', Math.min(i % 6, 5) * 0.08 + 's');
-    });
-  });
-
-  var els = document.querySelectorAll('[data-reveal]');
-  if (reduce || !('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('is-in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(function (el) { io.observe(el); });
-  }
-
-  // Sombra no menu ao rolar
+  // Menu
   var nav = document.querySelector('.nav');
+  var toggle = document.querySelector('.nav__toggle');
+  if (nav && toggle) {
+    var setOpen = function (open) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    };
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+    nav.querySelectorAll('.nav__links a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  }
   if (nav) {
     var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 8); };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
-  // Contagem dos números (ex.: "+R$ 30 mi", "20%", "6x")
-  if (reduce || !('IntersectionObserver' in window)) return;
-  var nums = document.querySelectorAll('.proof dt, .stats strong, .cs__results strong, .case__num');
+  // Aparecer ao rolar
+  var groups = [
+    '.hero__text > *', '.hero__visual', '.impact__photo', '.impact__grid > div > *',
+    '.head', '.method li', '.light__cta', '.grid-cards', '.label', '.gains li', '.steps',
+    '.notes', '.cases-sec .center', '.talk__media', '.talk__text > *', '.about__photo', '.about > div > *',
+    '.contact > div > *', '.form', '.page-hero .wrap > *', '.cs__meta', '.cs__grid > div:last-child > *', '.cta-band .wrap > *'
+  ];
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el, i) {
+      if (el.hasAttribute('data-reveal')) return;
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--d', (i % 6) * 0.07 + 's');
+    });
+  });
+  var els = document.querySelectorAll('[data-reveal]');
+  if (reduce || !hasIO) {
+    els.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // WhatsApp no celular: aparece depois do topo e some na área de contato
+  var wa = document.querySelector('.wa-float');
+  var hero = document.querySelector('.hero, .page-hero');
+  var contact = document.getElementById('contato');
+  if (wa && hasIO) {
+    if (hero) new IntersectionObserver(function (e) { wa.classList.toggle('is-visible', !e[0].isIntersecting); }, { threshold: 0.15 }).observe(hero);
+    else wa.classList.add('is-visible');
+    if (contact) new IntersectionObserver(function (e) { doc.classList.toggle('is-contact-visible', e[0].isIntersecting); }, { threshold: 0.1 }).observe(contact);
+  } else if (wa) { wa.classList.add('is-visible'); }
+
+  // Contagem dos números
+  if (reduce || !hasIO) return;
+  var nums = document.querySelectorAll('.chip strong, .bignums strong, .cs__results strong, .note__num');
   var countIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       countIO.unobserve(e.target);
       var el = e.target, text = el.textContent, m = text.match(/\d+/);
-      if (!m || /→|a \d|\//.test(text)) return; // não anima faixas como "15 → 30" ou "7 a 10"
-      var target = parseInt(m[0], 10), start = null, dur = 1100;
+      if (!m || /→| a \d|\//.test(text)) return;
+      var target = parseInt(m[0], 10), start = null, dur = 1200;
       var step = function (t) {
         if (!start) start = t;
         var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
