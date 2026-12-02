@@ -25,7 +25,7 @@
 
   // Aparecer ao rolar
   var groups = [
-    '.hero__title > *', '.hero__globe', '.hero__side', '.impact__photo', '.impact__text > *',
+    '.hero__title > *', '.hero__globe', '.hero__side', '.video-sec__grid > *', '.impact__photo', '.impact__text > *',
     '.light__head', '.phone-stage', '.light__foot', '.split-head', '.rows li', '.deliver .tag', '.gains li', '.how',
     '.cases-head', '.notes', '.section > .center', '.talk__media', '.talk > div:last-child > *', '.about__photo', '.about > div > *',
     '.contact > div > *', '.form', '.page-hero .wrap > *', '.cs__meta', '.cs__grid > div:last-child > *', '.cta-band .wrap > *'
