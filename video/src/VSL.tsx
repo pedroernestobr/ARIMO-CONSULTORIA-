@@ -105,7 +105,6 @@ const Chrome: React.FC = () => {
   const p = frame / TOTAL;
   return (
     <>
-      <div style={{ position: 'absolute', top: 56 * k, left: 0, right: 0, textAlign: 'center', fontSize: 20 * k, color: C.muted, letterSpacing: 5 * k, fontWeight: 500 }}>PEDROERNESTO.TECH</div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 5 * k, background: 'rgba(255,255,255,0.06)' }}>
         <div style={{ width: `${p * 100}%`, height: '100%', background: `linear-gradient(90deg, ${C.blue}, ${C.blue2})` }} />
       </div>
@@ -153,13 +152,34 @@ const Captions: React.FC = () => {
 /* Área do palco (acima da legenda) */
 const Stage: React.FC<{ children: React.ReactNode; dur: number }> = ({ children, dur }) => {
   const frame = useCurrentFrame(); const k = useScale();
-  const o = interpolate(frame, [0, 10, dur - 8, dur], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const y = interpolate(frame, [0, 14], [24 * k, 0], { extrapolateRight: 'clamp', easing: ease });
+  const inP = interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease });
+  const outP = interpolate(frame, [dur - 9, dur], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic) });
+  const drift = interpolate(frame, [0, dur], [1, 1.045]);
+  const scale = (1.08 - 0.08 * inP) * drift * (1 + 0.12 * outP);
+  const blur = (1 - inP) * 14 + outP * 18;
   return (
-    <AbsoluteFill style={{ opacity: o, transform: `translateY(${y}px)`, alignItems: 'center', justifyContent: 'center', paddingBottom: 230 * k, paddingTop: 120 * k }}>
+    <AbsoluteFill style={{ opacity: inP * (1 - outP), transform: `scale(${scale})`, filter: `blur(${blur}px)`, alignItems: 'center', justifyContent: 'center', paddingBottom: 230 * k, paddingTop: 80 * k }}>
       {children}
     </AbsoluteFill>
   );
+};
+
+/* Luz que varre a tela a cada corte */
+const Sweep: React.FC = () => {
+  const frame = useCurrentFrame(); const { width } = useVideoConfig();
+  const x = interpolate(frame, [0, 16], [-0.6, 1.4], { extrapolateRight: 'clamp', easing: ease });
+  const o = interpolate(frame, [0, 4, 16], [0, 0.55, 0], { extrapolateRight: 'clamp' });
+  return <AbsoluteFill style={{ pointerEvents: 'none', opacity: o, background: `linear-gradient(100deg, transparent ${x * 100 - 25}%, rgba(91,155,255,0.45) ${x * 100}%, transparent ${x * 100 + 25}%)`, mixBlendMode: 'screen' }} />;
+};
+
+/* Número da cena grande e apagado no fundo */
+const SceneIndex: React.FC<{ n: number; dur: number }> = ({ n, dur }) => {
+  const frame = useCurrentFrame(); const k = useScale();
+  const y = interpolate(frame, [0, dur], [40 * k, -40 * k]);
+  const o = interpolate(frame, [0, 10, dur - 8, dur], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return <AbsoluteFill style={{ alignItems: 'flex-end', justifyContent: 'flex-start', padding: 40 * k, opacity: o * 0.07 }}>
+    <div style={{ fontSize: 340 * k, fontWeight: 600, letterSpacing: -20 * k, lineHeight: 1, transform: `translateY(${y}px)`, background: 'linear-gradient(180deg,#5b9bff,transparent)', WebkitBackgroundClip: 'text', color: 'transparent' }}>{String(n).padStart(2, '0')}</div>
+  </AbsoluteFill>;
 };
 
 const Headline: React.FC<{ text: string; at?: number; size?: number; color?: string; strike?: number }> = ({ text, at = 0, size = 92, color = C.text, strike }) => {
@@ -601,14 +621,16 @@ const SCENES = [S0Hook, S1Leak, S2Holes, S3Demora, S4Followup, S5Dono, S6Numero,
 export const VSL: React.FC = () => (
   <AbsoluteFill style={{ fontFamily, color: C.text }}>
     <Background />
-    <Audio src={staticFile('voz.mp3')} />
+    <Audio src={staticFile('voz-pedro.mp3')} />
     {LINES.map((l, i) => {
       const Comp = SCENES[i];
       const from = f(l.s);
       const dur = i === LINES.length - 1 ? TOTAL - from : f(LINES[i + 1].s) - from;
       return (
         <Sequence key={i} from={from} durationInFrames={dur}>
+          <SceneIndex n={i + 1} dur={dur} />
           <Comp dur={dur} />
+          <Sweep />
         </Sequence>
       );
     })}

@@ -16,5 +16,5 @@ for ((a=0; a<TOTAL; a+=STEP)); do
   echo "ok $a-$b"
 done
 ffmpeg -loglevel error -y -f concat -safe 0 -i out/seg-$COMP/list.txt -c copy out/seg-$COMP/video.mp4
-ffmpeg -loglevel error -y -i out/seg-$COMP/video.mp4 -i public/voz.mp3 -c:v copy -c:a aac -b:a 160k -movflags +faststart "$OUT"
+ffmpeg -loglevel error -y -i out/seg-$COMP/video.mp4 -i public/voz-pedro.mp3 -c:v copy -c:a aac -b:a 160k -movflags +faststart "$OUT"
 echo PRONTO; ls -l "$OUT"
