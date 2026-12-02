@@ -10,6 +10,8 @@ const fontFamily = 'GeistLocal';
   loadLocalFont({ family: fontFamily, url: staticFile(`fonts/geist-sans-latin-${w}-normal.woff2`), weight: w });
 });
 
+import TIMINGS from './timings.json';
+
 export const FPS = 30;
 // Falas medidas no áudio (segundos)
 const LINES = [
@@ -23,9 +25,11 @@ const LINES = [
   { s: 53.447, d: 11.546, t: 'Aí, quando a meta aperta, a resposta é sempre a mesma: mais anúncio, mais lead, mais pressão no time. É água em balde furado. E não é culpa do vendedor. É falta de sistema.' },
   { s: 64.993, d: 9.796, t: 'Faz a conta: se entram 100 orçamentos por mês e você fecha 10, fechar 13 já é 30% a mais de faturamento. Sem um real a mais em marketing.' },
   { s: 74.789, d: 13.714, t: 'Furo se fecha com sistema: processo e roteiro claros, time treinado em venda consultiva, CRM com indicador, e automação fazendo o que gente esquece: responder na hora, cobrar retorno, qualificar e agendar.' },
-  { s: 88.503, d: 16.927, t: 'Eu sou Pedro Ernesto. Comecei em 2020 ligando para lista fria. Fui SDR, closer e Head Comercial. Vendi R$ 3 milhões em 10 meses no um a um, com ticket médio de R$ 45 mil. E levei uma operação de 15 para 30 reuniões agendadas por dia.' },
-  { s: 105.43, d: 12.278, t: 'Se você é dono, diretor ou head comercial e quer saber onde o seu funil está vazando, agende um diagnóstico. Em 45 minutos eu te mostro os furos e o que atacar primeiro, contratando ou não.' },
+  { s: 88.503, d: 10.0, t: 'Eu sou Pedro Ernesto. Já gerei mais de R$ 30 milhões em receita para os meus clientes, e passei por todas as cadeiras do comercial: de SDR a Head Comercial.' },
+  { s: 98.503, d: 11.0, t: 'Se você é dono, diretor ou head comercial e quer fechar esses furos na sua empresa, agende um diagnóstico. Em 45 minutos eu te mostro o que atacar primeiro, contratando ou não.' },
 ];
+// Tempos reais vêm de timings.json (gerado por tools/montar-audio.py)
+(TIMINGS as { s: number; d: number }[]).forEach((t, i) => { if (LINES[i]) { LINES[i].s = t.s; LINES[i].d = t.d; } });
 const OUTRO = 3;
 export const TOTAL = Math.ceil((LINES[11].s + LINES[11].d + OUTRO) * FPS);
 const f = (sec: number) => Math.round(sec * FPS);
@@ -101,8 +105,7 @@ const Chrome: React.FC = () => {
   const p = frame / TOTAL;
   return (
     <>
-      <Img src={staticFile('logo-arimo-white.png')} style={{ position: 'absolute', top: 54 * k, left: 60 * k, height: 30 * k, opacity: 0.95 }} />
-      <div style={{ position: 'absolute', top: 58 * k, right: 60 * k, fontSize: 18 * k, color: C.dim, letterSpacing: 3 * k }}>PEDROERNESTO.TECH</div>
+      <div style={{ position: 'absolute', top: 56 * k, left: 0, right: 0, textAlign: 'center', fontSize: 20 * k, color: C.muted, letterSpacing: 5 * k, fontWeight: 500 }}>PEDROERNESTO.TECH</div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 5 * k, background: 'rgba(255,255,255,0.06)' }}>
         <div style={{ width: `${p * 100}%`, height: '100%', background: `linear-gradient(90deg, ${C.blue}, ${C.blue2})` }} />
       </div>
@@ -532,43 +535,34 @@ const S9Sistema: React.FC<{ dur: number }> = ({ dur }) => {
 
 const S10Pedro: React.FC<{ dur: number }> = ({ dur }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const k = useScale(); const wide = useWide();
-  const tl = ['SDR', 'Closer', 'Closer Sênior', 'Head Comercial'];
-  const stats = [
-    { v: 'R$ 3 mi', l: 'em 10 meses no um a um', at: f(8.5) },
-    { v: 'R$ 45 mil', l: 'ticket médio', at: f(10.5) },
-    { v: '15 → 30', l: 'reuniões por dia', at: f(13) },
-  ];
+  const steps = ['SDR', 'Closer', 'Closer Sênior', 'Head Comercial'];
+  const big = pop(frame, fps, f(2.2), 12);
   const zoom = interpolate(frame, [0, dur], [1.05, 1.15]);
   return (
     <Stage dur={dur}>
       <div style={{ display: 'flex', flexDirection: wide ? 'row' : 'column', alignItems: 'center', gap: 36 * k }}>
-        <div style={{ width: (wide ? 380 : 340) * k, height: (wide ? 470 : 380) * k, borderRadius: 28 * k, overflow: 'hidden', position: 'relative', boxShadow: `0 0 0 1.5px ${C.line}, 0 40px 90px -40px rgba(47,109,246,0.7)`, opacity: appear(frame, 0, 20) }}>
+        <div style={{ width: (wide ? 380 : 320) * k, height: (wide ? 470 : 360) * k, borderRadius: 28 * k, overflow: 'hidden', position: 'relative', boxShadow: `0 0 0 1.5px ${C.line}, 0 40px 90px -40px rgba(47,109,246,0.7)`, opacity: appear(frame, 0, 20) }}>
           <Img src={staticFile('foto-hero.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 25%', transform: `scale(${zoom})` }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,transparent 55%,rgba(2,4,10,0.85))' }} />
           <div style={{ position: 'absolute', left: 22 * k, bottom: 20 * k }}>
             <div style={{ fontSize: 30 * k, fontWeight: 500 }}>Pedro Ernesto</div>
-            <div style={{ fontSize: 18 * k, color: C.ice }}>Consultor comercial · ARIMO</div>
+            <div style={{ fontSize: 18 * k, color: C.ice }}>Consultor comercial</div>
           </div>
         </div>
-        <div style={{ width: (wide ? 760 : 860) * k }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 * k, fontSize: 22 * k, color: C.muted }}>
-            <span style={{ color: C.blue2, fontWeight: 500 }}>2020</span>
-            {tl.map((t, i) => {
-              const a = appear(frame, f(3) + i * f(1.1));
-              return <React.Fragment key={i}><span style={{ opacity: a, color: C.dim }}>→</span><span style={{ opacity: a, color: i === tl.length - 1 ? C.text : C.muted }}>{t}</span></React.Fragment>;
-            })}
+        <div style={{ width: (wide ? 760 : 860) * k, textAlign: wide ? 'left' : 'center' }}>
+          <div style={{ opacity: big, transform: `translateY(${(1 - big) * 30 * k}px)` }}>
+            <div style={{ fontSize: 132 * k, fontWeight: 300, letterSpacing: -7 * k, lineHeight: 1, color: C.blue2 }}>+R$ <Count to={30} start={f(2.2)} dur={40} /> mi</div>
+            <div style={{ fontSize: 28 * k, color: C.muted, marginTop: 10 * k }}>em receita gerada para clientes</div>
           </div>
-          <div style={{ height: 2 * k, background: C.line, margin: `${18 * k}px 0` }}>
-            <div style={{ height: '100%', width: `${appear(frame, f(3), f(4.5)) * 100}%`, background: C.blue2 }} />
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 14 * k }}>
-            {stats.map((s, i) => {
-              const a = pop(frame, fps, s.at);
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: wide ? 'flex-start' : 'center', gap: 12 * k, marginTop: 44 * k, fontSize: 26 * k, flexWrap: 'wrap' }}>
+            {steps.map((t, i) => {
+              const a = pop(frame, fps, f(5.2) + i * 7);
+              const last = i === steps.length - 1;
               return (
-                <Card key={i} style={{ padding: 22 * k, opacity: a, transform: `translateY(${(1 - a) * 30 * k}px)` }} glow>
-                  <div style={{ fontSize: 44 * k, fontWeight: 300, letterSpacing: -2 * k, whiteSpace: 'nowrap' }}>{s.v}</div>
-                  <div style={{ fontSize: 17 * k, color: C.muted, marginTop: 6 * k }}>{s.l}</div>
-                </Card>
+                <React.Fragment key={i}>
+                  {i > 0 && <span style={{ color: C.dim, opacity: a }}>→</span>}
+                  <span style={{ opacity: a, transform: `scale(${0.8 + 0.2 * a})`, padding: `${10 * k}px ${18 * k}px`, borderRadius: 99, border: `1.5px solid ${last ? C.blue2 : C.line}`, background: last ? 'rgba(47,109,246,0.25)' : 'rgba(255,255,255,0.03)', color: last ? C.text : C.muted }}>{t}</span>
+                </React.Fragment>
               );
             })}
           </div>
@@ -586,10 +580,10 @@ const S11CTA: React.FC<{ dur: number }> = ({ dur }) => {
     <Stage dur={dur + f(OUTRO) + 20}>
       <Tag>Diagnóstico comercial</Tag>
       <div style={{ height: 24 * k }} />
-      <Headline text="Onde o seu funil está vazando?" size={86} at={6} />
+      <Headline text="Vamos fechar os furos do seu comercial?" size={84} at={6} />
       <div style={{ height: 40 * k }} />
       <div style={{ display: 'flex', gap: 14 * k }}>
-        {['45 minutos', '3 prioridades na mão', 'contratando ou não'].map((t, i) => (
+        {['Diagnóstico de 45 min', 'O que atacar primeiro', 'Contratando ou não'].map((t, i) => (
           <div key={i} style={{ fontSize: 24 * k, padding: `${12 * k}px ${20 * k}px`, borderRadius: 99, border: `1.5px solid ${C.line}`, color: C.ice, opacity: appear(frame, f(2) + i * 8) }}>{t}</div>
         ))}
       </div>
